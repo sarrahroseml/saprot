@@ -1,0 +1,23 @@
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2]
+SLURM auto-requeueing enabled. Setting signal handlers.
+
+
+Epoch 0:   1%|          | 4/776 [00:03<12:23,  1.04it/s, v_num=woy4]
+Traceback (most recent call last):
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/scripts/training.py", line 144, in <module>
+    main(get_args())
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/scripts/training.py", line 140, in main
+    run(config)
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/scripts/training.py", line 111, in run
+    trainer.fit(model=model, train_dataloaders=train_loader, val_dataloaders=val_loader,ckpt_path=ckpt )
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 544, in fit
+    call._call_and_handle_interrupt(
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/call.py", line 43, in _call_and_handle_interrupt
+    return trainer.strategy.launcher.launch(trainer_fn, *args, trainer=trainer, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/strategies/launchers/subprocess_script.py", line 102, in launch
+    return function(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 580, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 989, in _run
+    results = self._run_stage()
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 1035, in _run_stage

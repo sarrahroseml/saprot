@@ -1,0 +1,7 @@
+
+Restoring states from the checkpoint path at /n/groups/marks/projects/viral_plm/models/SaProt/weights/lassa_1e06_span_again/epoch=60-valid_loss=4.30.ckpt
+/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/callbacks/model_checkpoint.py:347: The dirpath has changed from '/n/groups/marks/projects/viral_plm/models/SaProt/weights/lassa_1e06_span_again' to '/n/groups/marks/projects/viral_plm/models/SaProt/weights/lassa_1e06_span_again_again', therefore `best_model_score`, `kth_best_model_path`, `kth_value`, `last_model_path` and `best_k_models` won't be reloaded. Only `best_model_path` will be reloaded.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2]
+Restored all states from the checkpoint at /n/groups/marks/projects/viral_plm/models/SaProt/weights/lassa_1e06_span_again/epoch=60-valid_loss=4.30.ckpt
+SLURM auto-requeueing enabled. Setting signal handlers.
+`Trainer.fit` stopped: `max_epochs=61` reached.

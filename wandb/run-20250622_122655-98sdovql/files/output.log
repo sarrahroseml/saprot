@@ -1,0 +1,39 @@
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1,2]
+SLURM auto-requeueing enabled. Setting signal handlers.
+Epoch 0:   0%|          | 0/267 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/scripts/training.py", line 126, in <module>
+    main(get_args())
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/scripts/training.py", line 122, in main
+    run(config)
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/scripts/training.py", line 74, in run
+    trainer.fit(model=model, train_dataloaders=train_loader, val_dataloaders=val_loader,ckpt_path=ckpt )
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 544, in fit
+    call._call_and_handle_interrupt(
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/call.py", line 43, in _call_and_handle_interrupt
+    return trainer.strategy.launcher.launch(trainer_fn, *args, trainer=trainer, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/strategies/launchers/subprocess_script.py", line 102, in launch
+    return function(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 580, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 989, in _run
+    results = self._run_stage()
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 1035, in _run_stage
+    self.fit_loop.run()
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/fit_loop.py", line 202, in run
+    self.advance()
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/fit_loop.py", line 359, in advance
+    self.epoch_loop.run(self._data_fetcher)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/training_epoch_loop.py", line 136, in run
+    self.advance(data_fetcher)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/training_epoch_loop.py", line 240, in advance
+    batch_output = self.automatic_optimization.run(trainer.optimizers[0], batch_idx, kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/optimization/automatic.py", line 187, in run
+    self._optimizer_step(batch_idx, closure)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/optimization/automatic.py", line 265, in _optimizer_step
+    call._call_lightning_module_hook(
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/call.py", line 157, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/./model/abstract_model.py", line 134, in optimizer_step
+    super().optimizer_step(
+TypeError: LightningModule.optimizer_step() takes from 4 to 5 positional arguments but 9 were given

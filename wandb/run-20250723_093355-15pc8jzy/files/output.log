@@ -1,0 +1,94 @@
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+SLURM auto-requeueing enabled. Setting signal handlers.
+
+
+
+
+
+
+
+Epoch 0:   3%|▎         | 21/776 [00:16<10:07,  1.24it/s, v_num=8jzy]
+Traceback (most recent call last):
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/scripts/training.py", line 161, in <module>
+    main(get_args())
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/scripts/training.py", line 157, in main
+    run(config)
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/scripts/training.py", line 108, in run
+    trainer.fit(model=model, train_dataloaders=train_loader, val_dataloaders=val_loader,ckpt_path=ckpt )
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 544, in fit
+    call._call_and_handle_interrupt(
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/call.py", line 43, in _call_and_handle_interrupt
+    return trainer.strategy.launcher.launch(trainer_fn, *args, trainer=trainer, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/strategies/launchers/subprocess_script.py", line 102, in launch
+    return function(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 580, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 989, in _run
+    results = self._run_stage()
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 1035, in _run_stage
+    self.fit_loop.run()
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/fit_loop.py", line 202, in run
+    self.advance()
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/fit_loop.py", line 359, in advance
+    self.epoch_loop.run(self._data_fetcher)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/training_epoch_loop.py", line 136, in run
+    self.advance(data_fetcher)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/training_epoch_loop.py", line 240, in advance
+    batch_output = self.automatic_optimization.run(trainer.optimizers[0], batch_idx, kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/optimization/automatic.py", line 180, in run
+    closure()
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/optimization/automatic.py", line 140, in __call__
+    self._result = self.closure(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/optimization/automatic.py", line 126, in closure
+    step_output = self._step_fn()
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/optimization/automatic.py", line 315, in _training_step
+    training_step_output = call._call_strategy_hook(trainer, "training_step", *kwargs.values())
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/call.py", line 309, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/strategies/strategy.py", line 381, in training_step
+    return self._forward_redirection(self.model, self.lightning_module, "training_step", *args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/strategies/strategy.py", line 633, in __call__
+    wrapper_output = wrapper_module(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1156, in forward
+    output = self._run_ddp_forward(*inputs, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1110, in _run_ddp_forward
+    return module_to_run(*inputs[0], **kwargs[0])  # type: ignore[index]
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/strategies/strategy.py", line 626, in wrapped_forward
+    out = method(*_args, **_kwargs)
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/./model/abstract_model.py", line 132, in training_step
+    outputs = self(**inputs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/./model/saprot/saprot_lm_model.py", line 34, in forward
+    outputs = self.model(**inputs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/transformers/models/esm/modeling_esm.py", line 1017, in forward
+    outputs = self.esm(
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/transformers/models/esm/modeling_esm.py", line 922, in forward
+    encoder_outputs = self.encoder(
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/transformers/models/esm/modeling_esm.py", line 622, in forward
+    layer_outputs = layer_module(
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/transformers/models/esm/modeling_esm.py", line 507, in forward
+    self_attention_outputs = self.attention(
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/transformers/models/esm/modeling_esm.py", line 441, in forward
+    self_outputs = self.self(
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/transformers/models/esm/modeling_esm.py", line 378, in forward
+    context_layer = torch.matmul(attention_probs, value_layer)
+torch.cuda.OutOfMemoryError: CUDA out of memory. Tried to allocate 162.00 MiB (GPU 0; 44.29 GiB total capacity; 41.47 GiB already allocated; 124.75 MiB free; 43.83 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF

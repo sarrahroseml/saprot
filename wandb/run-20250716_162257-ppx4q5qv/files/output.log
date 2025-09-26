@@ -1,0 +1,180 @@
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+SLURM auto-requeueing enabled. Setting signal handlers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Epoch 0: 100%|██████████| 776/776 [04:02<00:00,  3.21it/s, v_num=q5qv]
+
+
+
+Validation DataLoader 0:  83%|████████▎ | 71/86 [00:05<00:01, 13.37it/s]
+Traceback (most recent call last):
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/scripts/training.py", line 131, in <module>
+    main(get_args())
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/scripts/training.py", line 127, in main
+    run(config)
+  File "/n/groups/marks/projects/viral_plm/models/SaProt/scripts/training.py", line 78, in run
+    trainer.fit(model=model, train_dataloaders=train_loader, val_dataloaders=val_loader,ckpt_path=ckpt )
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 544, in fit
+    call._call_and_handle_interrupt(
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/call.py", line 43, in _call_and_handle_interrupt
+    return trainer.strategy.launcher.launch(trainer_fn, *args, trainer=trainer, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/strategies/launchers/subprocess_script.py", line 102, in launch
+    return function(*args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 580, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 989, in _run
+    results = self._run_stage()
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 1035, in _run_stage
+    self.fit_loop.run()
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/fit_loop.py", line 203, in run
+    self.on_advance_end()
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/loops/fit_loop.py", line 374, in on_advance_end
+    call._call_callback_hooks(trainer, "on_train_epoch_end", monitoring_callbacks=True)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/call.py", line 208, in _call_callback_hooks
+    fn(trainer, trainer.lightning_module, *args, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/callbacks/model_checkpoint.py", line 313, in on_train_epoch_end
+    self._save_topk_checkpoint(trainer, monitor_candidates)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/callbacks/model_checkpoint.py", line 370, in _save_topk_checkpoint
+    self._save_monitor_checkpoint(trainer, monitor_candidates)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/callbacks/model_checkpoint.py", line 690, in _save_monitor_checkpoint
+    self._update_best_and_save(current, trainer, monitor_candidates)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/callbacks/model_checkpoint.py", line 742, in _update_best_and_save
+    self._save_checkpoint(trainer, filepath)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/callbacks/model_checkpoint.py", line 375, in _save_checkpoint
+    trainer.save_checkpoint(filepath, self.save_weights_only)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/trainer/trainer.py", line 1383, in save_checkpoint
+    self.strategy.save_checkpoint(checkpoint, filepath, storage_options=storage_options)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/pytorch_lightning/strategies/strategy.py", line 482, in save_checkpoint
+    self.checkpoint_io.save_checkpoint(checkpoint, filepath, storage_options=storage_options)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/lightning_fabric/plugins/io/torch_io.py", line 55, in save_checkpoint
+    _atomic_save(checkpoint, path)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/lightning_fabric/utilities/cloud_io.py", line 78, in _atomic_save
+    with fsspec.open(filepath, "wb") as f:
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/fsspec/core.py", line 105, in __enter__
+    f = self.fs.open(self.path, mode=mode)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/fsspec/spec.py", line 1303, in open
+    f = self._open(
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/fsspec/implementations/local.py", line 191, in _open
+    return LocalFileOpener(path, mode, fs=self, **kwargs)
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/fsspec/implementations/local.py", line 355, in __init__
+    self._open()
+  File "/n/groups/marks/software/anaconda_o2/envs/SaProt/lib/python3.10/site-packages/fsspec/implementations/local.py", line 360, in _open
+    self.f = open(self.path, mode=self.mode)
+PermissionError: [Errno 13] Permission denied: '/n/groups/marks/projects/viral_plm/models/SaProt/weights/lassa_both_1e06/epoch=0-valid_loss=1.91.ckpt'

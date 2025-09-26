@@ -1,0 +1,4 @@
+name: SaProt
+channels:
+  - defaults
+prefix: /home/jar2158/.conda/envs/SaProt

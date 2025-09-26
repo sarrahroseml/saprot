@@ -1,0 +1,211 @@
+{
+    "os": "Linux-5.14.0-570.23.1.el9_6.x86_64-x86_64-with-glibc2.34",
+    "python": "3.10.5",
+    "heartbeatAt": "2025-07-23T23:32:50.727807",
+    "startedAt": "2025-07-23T23:32:49.960071",
+    "docker": null,
+    "cuda": null,
+    "args": [
+        "-c",
+        "config/pretrain/saprot_1e06_span.yaml"
+    ],
+    "state": "running",
+    "program": "/n/groups/marks/projects/viral_plm/models/SaProt/scripts/training.py",
+    "codePathLocal": "scripts/training.py",
+    "codePath": "scripts/training.py",
+    "git": {
+        "remote": "https://github.com/westlake-repl/SaProt.git",
+        "commit": "80230b6fc9c235f220df7c5582b17f10c237629c"
+    },
+    "email": null,
+    "root": "/n/groups/marks/projects/viral_plm/models/SaProt",
+    "host": "compute-gc-17-242.o2.rc.hms.harvard.edu",
+    "username": "jar2158",
+    "executable": "/n/groups/marks/software/anaconda_o2/envs/SaProt/bin/python",
+    "cpu_count": 32,
+    "cpu_count_logical": 32,
+    "cpu_freq": {
+        "current": 3838.0052499999997,
+        "min": 4100.0,
+        "max": 4100.0
+    },
+    "cpu_freq_per_core": [
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 3300.033,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 3300.033,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 2956.756,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 3043.89,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 3003.026,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 2815.919,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 3116.411,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 2856.158,
+            "min": 4100.0,
+            "max": 4100.0
+        },
+        {
+            "current": 4100.0,
+            "min": 4100.0,
+            "max": 4100.0
+        }
+    ],
+    "disk": {
+        "/": {
+            "total": 19.46875,
+            "used": 6.74896240234375
+        }
+    },
+    "gpu": "NVIDIA L40S",
+    "gpu_count": 1,
+    "gpu_devices": [
+        {
+            "name": "NVIDIA L40S",
+            "memory_total": 48305799168
+        }
+    ],
+    "memory": {
+        "total": 502.906005859375
+    }
+}

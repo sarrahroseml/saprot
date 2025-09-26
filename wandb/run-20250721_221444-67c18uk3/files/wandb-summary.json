@@ -1,0 +1,1 @@
+{"train_acc": 0.8711340427398682, "train_loss": 0.3881065249443054, "learning_rate": 0.0001, "epoch": 33, "trainer/global_step": 1665, "_timestamp": 1753166676.0152788, "_runtime": 16191.17135977745, "_step": 28080, "epoch_step": 33.0, "valid_loss": 0.7816859483718872, "valid_acc": 0.7208071351051331}
